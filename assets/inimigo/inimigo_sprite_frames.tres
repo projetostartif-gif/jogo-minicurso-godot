@@ -1,0 +1,71 @@
+[gd_resource type="SpriteFrames" load_steps=10 format=3 uid="uid://bnkq4fcf0j1qd"]
+
+[ext_resource type="Texture2D" uid="uid://cpfj0lmxbcyb2" path="res://assets/inimigo/enemy-death 2/spritesheet.png" id="1_1lle7"]
+[ext_resource type="Texture2D" uid="uid://cm4riats85urf" path="res://assets/inimigo/bear-walk2.png" id="1_lrc6g"]
+[ext_resource type="Texture2D" uid="uid://cdnej0d1i8n38" path="res://assets/inimigo/bear-walk1.png" id="2_1lle7"]
+[ext_resource type="Texture2D" uid="uid://b5kj1xvlq84s4" path="res://assets/inimigo/bear-walk3.png" id="3_yqitv"]
+[ext_resource type="Texture2D" uid="uid://ksolbucauiop" path="res://assets/inimigo/bear-walk4.png" id="4_ibq26"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yqitv"]
+atlas = ExtResource("1_1lle7")
+region = Rect2(0, 0, 28, 26)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ibq26"]
+atlas = ExtResource("1_1lle7")
+region = Rect2(28, 0, 28, 26)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ags7e"]
+atlas = ExtResource("1_1lle7")
+region = Rect2(56, 0, 28, 26)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ywvyv"]
+atlas = ExtResource("1_1lle7")
+region = Rect2(84, 0, 28, 26)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yqitv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ibq26")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ags7e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ywvyv")
+}, {
+"duration": 1.0,
+"texture": null
+}],
+"loop": false,
+"name": &"die",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_lrc6g")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_1lle7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("1_lrc6g")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_yqitv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_ibq26")
+}],
+"loop": true,
+"name": &"run",
+"speed": 3.0
+}]

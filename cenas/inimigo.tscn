@@ -1,0 +1,55 @@
+[gd_scene load_steps=6 format=3 uid="uid://ccvrs4j0osyis"]
+
+[ext_resource type="Script" uid="uid://bc7axalpovb5s" path="res://scripts/inimigo.gd" id="1_g2cae"]
+[ext_resource type="SpriteFrames" uid="uid://bnkq4fcf0j1qd" path="res://assets/inimigo/inimigo_sprite_frames.tres" id="1_l8wry"]
+[ext_resource type="Shape2D" uid="uid://dqmdfkxydg46s" path="res://assets/inimigo/inimigo_shape.tres" id="2_g2cae"]
+[ext_resource type="Shape2D" uid="uid://dm4w772mloxav" path="res://assets/inimigo/inimigo_shape_hitbox.tres" id="4_n5rp5"]
+[ext_resource type="Shape2D" uid="uid://0ey505u37uv6" path="res://assets/inimigo/inimigo_shape_hurtbox.tres" id="5_i1cxn"]
+
+[node name="Inimigo" type="CharacterBody2D"]
+script = ExtResource("1_g2cae")
+
+[node name="Collision" type="CollisionShape2D" parent="."]
+position = Vector2(0, 5)
+shape = ExtResource("2_g2cae")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+unique_name_in_owner = true
+sprite_frames = ExtResource("1_l8wry")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="CastChaoDireita" type="RayCast2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(23, 30)
+target_position = Vector2(0, 40)
+collision_mask = 2
+
+[node name="CastChaoEsquerda" type="RayCast2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(-23, 30)
+target_position = Vector2(0, 40)
+
+[node name="Hitbox" type="Area2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(0, 8)
+
+[node name="Collision" type="CollisionShape2D" parent="Hitbox"]
+shape = ExtResource("4_n5rp5")
+
+[node name="Hurtbox" type="Area2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(0, -15)
+
+[node name="Collision" type="CollisionShape2D" parent="Hurtbox"]
+shape = ExtResource("5_i1cxn")
+
+[node name="Timers" type="Node" parent="."]
+
+[node name="Andando" type="Timer" parent="Timers"]
+unique_name_in_owner = true
+one_shot = true
+
+[node name="Parado" type="Timer" parent="Timers"]
+unique_name_in_owner = true
+one_shot = true
